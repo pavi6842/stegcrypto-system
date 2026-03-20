@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StegoCrypt - Secure Hidden Messages</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-animation"></div>
+    <div class="container">
+        
+        <header>
+            <h1>StegoCrypt</h1>
+            <p>Hybrid AES Encryption & LSB Steganography</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('embed')">Encode & Embed</button>
+            <button class="tab-btn" onclick="switchTab('extract')">Extract & Decode</button>
+        </div>
+
+        <!-- EMBED SECTION -->
+        <div id="embed-section" class="tab-content active">
+            <div class="card glass-panel">
+                <h2>Hide a Message</h2>
+                <form id="embed-form">
+                    
+                    <div class="form-group file-upload-group">
+                        <label for="embed-image">Upload Cover Image (PNG/JPG)</label>
+                        <input type="file" id="embed-image" accept="image/png, image/jpeg" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="secret-message">Secret Message</label>
+                        <textarea id="secret-message" rows="4" placeholder="Enter the text you want to hide..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="primary-btn" id="embed-btn">Encrypt + Embed</button>
+                </form>
+                
+                <div id="embed-result" class="result-box hidden">
+                    <h3>Success!</h3>
+                    <p>Your message has been encrypted with AES-GCM and securely embedded.</p>
+                    <div class="key-box">
+                        <p><strong>Save this AES Key to decrypt later:</strong></p>
+                        <code id="display-aes-key"></code>
+                        <button class="copy-btn" onclick="copyKey()">Copy Key</button>
+                    </div>
+                    <a id="download-stego-btn" class="download-btn" download="stego_image.png">Download Stego Image</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- EXTRACT SECTION -->
+        <div id="extract-section" class="tab-content">
+            <div class="card glass-panel">
+                <h2>Reveal a Message</h2>
+                <form id="extract-form">
+                    
+                    <div class="form-group file-upload-group">
+                        <label for="extract-image">Upload Stego Image (PNG)</label>
+                        <input type="file" id="extract-image" accept="image/png" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="aes-key-input">Decryption Key (AES)</label>
+                        <input type="text" id="aes-key-input" placeholder="Paste the exact AES key here..." required>
+                    </div>
+
+                    <button type="submit" class="primary-btn" id="extract-btn">Extract + Decrypt</button>
+                </form>
+
+                <div id="extract-result" class="result-box hidden">
+                    <h3>Decrypted Message:</h3>
+                    <div class="message-box">
+                        <p id="display-decrypted-text"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2026 StegoCrypt | End-to-End Security</p>
+        </footer>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
